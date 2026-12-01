@@ -1,18 +1,19 @@
 # Scaffold differences
 
 The development tooling in this repository comes from
-[Drupal Extension Scaffold](https://github.com/AlexSkrypnyk/drupal_extension_scaffold)
-4.19.0. None of it is needed to contribute: a Drupal.org merge request is
+[Eddy](https://github.com/drevops/eddy) 5.3.0, with
+`drevops/eddy-tooling` 1.2.0. None of it is needed to contribute: a Drupal.org merge request is
 enough. None of it is in a release either, because `.gitattributes` marks
 it `export-ignore`.
 
 This file lists every place where the repository differs from the scaffold's
-own output, and why. Read it before you update the scaffold, because an update
-overwrites these files and the changes below have to be put back.
+own output, and why. Read it before you update the scaffold. The Eddy update
+skill merges a release three ways, so it keeps most of these changes, but
+check each one is still there afterwards.
 
 ## Init answers
 
-To reproduce the starting point, run `php init.php` from the scaffold release
+To reproduce the starting point, run `php install.php` from the Eddy release
 with these answers:
 
 | Prompt | Answer |
@@ -20,24 +21,23 @@ with these answers:
 | Name | `JSON:API Node Preview Tab` |
 | Machine name | `jsonapi_node_preview_tab` |
 | Type | `module` |
-| CI provider | `gha` |
 | Drupal versions | `10,11` |
 | Command wrapper | `ahoy,makefile` |
-| Tools | `phpcs,phpstan,rector,cspell,phpunit,functional_javascript,renovate` |
-| Cloudflare | `true` |
+| Tools | `phpcs,phpstan,rector,cspell,phpunit,renovate` |
 | Examples | `false` |
+| Dev container | `false` |
+| GitHub repository | `Decipher/jsonapi_node_preview_tab` |
+| Branches | `'*.x'` |
 
-Run `php init.php --help` first. The environment variable prefix has changed
-between scaffold releases, and a wrong prefix waits for input that never
-comes.
+Run `php install.php --help` first. A prompt with no matching environment
+variable waits for input that never comes.
 
 The module has no JavaScript, CSS or Twig files yet, so `eslint`, `stylelint`,
 `jest` and `twigcs` are left out. Add them back from the same scaffold release
 when the module gets front-end assets.
 
-`functional_javascript` stays in, although there are no JavaScript tests. The
-scaffold only adds the Mink packages that the functional tests need with that
-tool.
+`functional_javascript` is left out, because there are no JavaScript tests.
+Eddy 5 adds the Mink packages that the functional tests need with `phpunit`.
 
 ## Files that belong to the module
 
@@ -65,11 +65,6 @@ tests, and the example `.install`, `.libraries.yml`, `.links.menu.yml` and
 - `deploy.yml` is removed. Drupal.org is the canonical repository, so nothing
   is mirrored to it from GitHub.
 
-### `.devtools/`
-
-`deploy` is removed, with its row in `.devtools/README.md`. Only `deploy.yml`
-called it.
-
 ### `phpcs.xml`
 
 DrupalCI finds `phpcs.xml` in the repository root and uses it. It does not
@@ -77,8 +72,6 @@ install `composer.dev.json`, so:
 
 - The `DrevOps` and `PHPCompatibility` rules and the `testVersion` setting
   are removed. Those standards are not installed on Drupal.org.
-- `.devtools/` is excluded. DrupalCI passes the whole module folder on the
-  command line, which overrides the `<file>` paths.
 
 ### `phpstan.neon`
 
@@ -88,6 +81,16 @@ install `composer.dev.json`, so:
 - A new `ignoreErrors` entry covers `drupalCreateUser()`, which returns
   `User|false` on Drupal 10 and `UserInterface` on Drupal 11. The tests narrow
   the type for Drupal 10, which Drupal 11 reports as redundant.
+
+### `rector.php`
+
+Rector's file cache and its PHPStan container cache get a directory each.
+Eddy shares one, and `--clear-cache` then deletes the container with the
+file cache, so Rector fails to write the container file.
+
+### `renovate.json`
+
+`automerge` is `false`. A bot must never merge into a release branch.
 
 ### `.cspell.json`
 
@@ -108,16 +111,10 @@ Regenerate the lock file with `npm install --package-lock-only` after you edit
 
 ### `AGENTS.md`
 
-The CI section names GitHub Actions and DrupalCI, and drops the CircleCI and
-deployment lines.
+The CI section names GitHub Actions and DrupalCI, and drops the deployment
+lines.
 
 ### `.gitattributes`
 
 Adds `SCAFFOLD.md`, `.gitlab-ci.yml` and `phpunit.gitlab-ci.xml` to the
 `export-ignore` list. Drupal.org packages don't need the CI config.
-
-## Left as the scaffold makes them
-
-The scaffold leaves some blank lines in `.ahoy.yml`, `Makefile` and
-`test.yml` where it strips sections for the tools that are left out. They are
-left alone, so a fresh `init.php` run compares cleanly with these files.

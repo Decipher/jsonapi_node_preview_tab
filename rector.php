@@ -44,9 +44,16 @@ use Rector\TypeDeclaration\Rector\StmtsAwareInterface\DeclareStrictTypesRector;
 // shared by every project on the machine, so entries left by a build that no
 // longer exists break the next run. A cache inside the build is scoped to a
 // single codebase. PHPStan requires the directory to exist before it boots.
+// Rector keeps its own file cache and the cache of the PHPStan container it
+// boots. Both in one directory means `--clear-cache` removes the container
+// with the cache, and Rector then fails to write the container file, so each
+// gets its own directory and both exist before Rector boots.
 $cache_dir = __DIR__ . '/.rector';
-if (!is_dir($cache_dir)) {
-  mkdir($cache_dir, 0755, TRUE);
+$container_cache_dir = __DIR__ . '/.rector-container';
+foreach ([$cache_dir, $container_cache_dir] as $dir) {
+  if (!is_dir($dir)) {
+    mkdir($dir, 0755, TRUE);
+  }
 }
 
 return RectorConfig::configure()
@@ -101,11 +108,11 @@ return RectorConfig::configure()
   ])
   // Paths to the extension's source. Each top-level item of the extension is
   // symlinked individually into the build and Rector's finder does not follow
-  // symlinked directories, so the module children are matched directly (each is
-  // passed to the finder as its own root, which a symlinked root resolves).
+  // symlinked directories, so the extension's children are matched directly
+  // (each is passed to the finder as its own root, which a symlinked root
+  // resolves).
   ->withPaths([
     __DIR__ . '/web/modules/custom/*/*',
-    __DIR__ . '/web/themes/custom/*/*',
   ])
   // Configure Drupal autoloading.
   ->withAutoloadPaths((function (): array {
@@ -130,6 +137,6 @@ return RectorConfig::configure()
     'engine',
   ])
   // Cache configuration.
-  ->withCache(cacheDirectory: $cache_dir, containerCacheDirectory: $cache_dir)
+  ->withCache(cacheDirectory: $cache_dir, containerCacheDirectory: $container_cache_dir)
   // Import configuration.
   ->withImportNames(importNames: TRUE, importDocBlockNames: FALSE, importShortClasses: FALSE);
