@@ -13,6 +13,8 @@ use Drupal\user\UserInterface;
 
 /**
  * Tests the JSON:API preview tab and the "JSON" node operation.
+ *
+ * @group jsonapi_node_preview_tab
  */
 #[Group('jsonapi_node_preview_tab')]
 #[RunTestsInSeparateProcesses]

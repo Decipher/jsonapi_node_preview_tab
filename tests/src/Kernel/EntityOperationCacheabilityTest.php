@@ -15,6 +15,8 @@ use PHPUnit\Framework\Attributes\RunTestsInSeparateProcesses;
 
 /**
  * Tests the cacheability of the "JSON" entity operation.
+ *
+ * @group jsonapi_node_preview_tab
  */
 #[Group('jsonapi_node_preview_tab')]
 #[RunTestsInSeparateProcesses]

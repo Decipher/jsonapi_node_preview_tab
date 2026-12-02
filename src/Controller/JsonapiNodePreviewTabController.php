@@ -5,6 +5,7 @@ declare(strict_types=1);
 namespace Drupal\jsonapi_node_preview_tab\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Url;
 use Drupal\node\Entity\Node;
 
@@ -15,6 +16,9 @@ class JsonapiNodePreviewTabController extends ControllerBase {
 
   /**
    * Builds the response.
+   *
+   * @return array<string, mixed>
+   *   A render array.
    */
   public function build(Node $node): array {
     $path = Url::fromRoute(
@@ -35,9 +39,9 @@ class JsonapiNodePreviewTabController extends ControllerBase {
   }
 
   /**
-   * Builds the response.
+   * Builds the page title.
    */
-  public function getTitle(Node $node) {
+  public function getTitle(Node $node): TranslatableMarkup {
     return $this->t('JSON:API Preview for @title', ['@title' => $node->label()]);
   }
 

@@ -81,6 +81,8 @@ install `composer.dev.json`, so:
 - A new `ignoreErrors` entry covers `drupalCreateUser()`, which returns
   `User|false` on Drupal 10 and `UserInterface` on Drupal 11. The tests narrow
   the type for Drupal 10, which Drupal 11 reports as redundant.
+- The `ignoreErrors` entry for missing iterable value types and return types
+  is removed. The hooks and the controller declare their types instead.
 
 ### `rector.php`
 
@@ -112,7 +114,14 @@ Regenerate the lock file with `npm install --package-lock-only` after you edit
 ### `AGENTS.md`
 
 The CI section names GitHub Actions and DrupalCI, and drops the deployment
-lines.
+lines. The PHPCS line names only the standards that `phpcs.xml` enables.
+
+### `CONTRIBUTING.md`
+
+- The tool list states the PHP 8.3 minimum. `drevops/eddy-tooling` needs it.
+- The PHPCS line names only the standards that `phpcs.xml` enables.
+- The Drupal 12 build examples are left out until the module supports
+  Drupal 12.
 
 ### `.gitattributes`
 

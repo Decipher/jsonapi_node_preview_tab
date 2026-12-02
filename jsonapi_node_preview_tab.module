@@ -12,6 +12,8 @@ use Drupal\Core\Entity\EntityInterface;
 
 /**
  * Implements hook_entity_type_build().
+ *
+ * @phpstan-param array<string, \Drupal\Core\Entity\EntityTypeInterface> $entity_types
  */
 function jsonapi_node_preview_tab_entity_type_build(array &$entity_types): void {
   // @todo make this work for other entity types?
@@ -23,6 +25,8 @@ function jsonapi_node_preview_tab_entity_type_build(array &$entity_types): void 
  * Implements hook_entity_operation().
  *
  * Drupal 11.3 and later pass $cacheability. Earlier versions do not.
+ *
+ * @phpstan-return array<string, array<string, mixed>>
  */
 function jsonapi_node_preview_tab_entity_operation(EntityInterface $entity, ?CacheableMetadata $cacheability = NULL): array {
   if (!$entity->hasLinkTemplate('json-preview')) {

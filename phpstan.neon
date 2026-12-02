@@ -40,13 +40,6 @@ parameters:
         - '#Call to method PHPUnit\\Framework\\Assert::assertInstanceOf\(\) with .* will always evaluate to true#'
       reportUnmatched: false
     -
-      # Hook implementation docblocks carry only 'Implements hook_NAME().', so
-      # they declare neither iterable value types nor return types.
-      messages:
-        - '#.* no value type specified in iterable type array#'
-        - '#.* has no return type specified#'
-      reportUnmatched: false
-    -
       # PHP resolves attribute classes lazily and PHPUnit 9.6 reads doc-comment
       # metadata, so these are inert rather than broken on a Drupal 10 build.
       # Rector writes them from the Drupal 11 set.
