@@ -76,6 +76,9 @@ DRUPAL_VERSION=11.1.0 make build
 
 # Newest Drupal 11 beta, release candidate or stable release.
 DRUPAL_VERSION=11@beta make build
+
+# Newest stable Drupal 12 release, or newest pre-release if none.
+DRUPAL_VERSION=12 make build
 ```
 
 ```bash
@@ -87,6 +90,9 @@ DRUPAL_VERSION=11.1.0 ahoy build
 
 # Newest Drupal 11 beta, release candidate or stable release.
 DRUPAL_VERSION=11@beta ahoy build
+
+# Newest stable Drupal 12 release, or newest pre-release if none.
+DRUPAL_VERSION=12 ahoy build
 ```
 
 The build pins Drupal core to the newest release that matches `DRUPAL_VERSION` and prints that release. A version without a stable release resolves to its newest pre-release.

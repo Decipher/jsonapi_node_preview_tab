@@ -21,7 +21,7 @@ with these answers:
 | Name | `JSON:API Node Preview Tab` |
 | Machine name | `jsonapi_node_preview_tab` |
 | Type | `module` |
-| Drupal versions | `10,11` |
+| Drupal versions | `10,11,12` |
 | Command wrapper | `ahoy,makefile` |
 | Tools | `phpcs,phpstan,rector,cspell,phpunit,renovate` |
 | Examples | `false` |
@@ -83,6 +83,8 @@ install `composer.dev.json`, so:
   the type for Drupal 10, which Drupal 11 reports as redundant.
 - The `ignoreErrors` entry for missing iterable value types and return types
   is removed. The hooks and the controller declare their types instead.
+- Another entry covers `Drupal\Core\Hook\Attribute\Hook`, which Drupal 10 does
+  not have. The `#[LegacyHook]` functions in the `.module` file run there instead.
 
 ### `rector.php`
 
@@ -120,8 +122,7 @@ lines. The PHPCS line names only the standards that `phpcs.xml` enables.
 
 - The tool list states the PHP 8.3 minimum. `drevops/eddy-tooling` needs it.
 - The PHPCS line names only the standards that `phpcs.xml` enables.
-- The Drupal 12 build examples are left out until the module supports
-  Drupal 12.
+- The Drupal 12 build examples are kept, since the module supports Drupal 12.
 
 ### `.gitattributes`
 
