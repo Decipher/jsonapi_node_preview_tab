@@ -1,7 +1,7 @@
 # Scaffold differences
 
 The development tooling in this repository comes from
-[Eddy](https://github.com/drevops/eddy) 5.3.2, with
+[Eddy](https://github.com/drevops/eddy) 5.3.3, with
 `drevops/eddy-tooling` 1.2.0. None of it is needed to contribute: a Drupal.org merge request is
 enough. None of it is in a release either, because `.gitattributes` marks
 it `export-ignore`.
