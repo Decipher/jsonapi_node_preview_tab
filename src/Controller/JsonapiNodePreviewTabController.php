@@ -1,8 +1,11 @@
 <?php
 
+declare(strict_types=1);
+
 namespace Drupal\jsonapi_node_preview_tab\Controller;
 
 use Drupal\Core\Controller\ControllerBase;
+use Drupal\Core\StringTranslation\TranslatableMarkup;
 use Drupal\Core\Url;
 use Drupal\node\Entity\Node;
 
@@ -13,8 +16,11 @@ class JsonapiNodePreviewTabController extends ControllerBase {
 
   /**
    * Builds the response.
+   *
+   * @return array<string, mixed>
+   *   A render array.
    */
-  public function build(Node $node) {
+  public function build(Node $node): array {
     $path = Url::fromRoute(
       "jsonapi.node--{$node->bundle()}.individual",
       ['entity' => $node->uuid()],
@@ -23,7 +29,7 @@ class JsonapiNodePreviewTabController extends ControllerBase {
 
     $build['preview'] = [
       '#type' => 'inline_template',
-      '#template' => '<iframe src="{{ url }}" allow="fullscren" style="width:100%;min-height:600px;"></iframe>',
+      '#template' => '<iframe src="{{ url }}" allow="fullscreen" style="width:100%;min-height:600px;"></iframe>',
       '#context' => [
         'url' => $path,
       ],
@@ -33,13 +39,10 @@ class JsonapiNodePreviewTabController extends ControllerBase {
   }
 
   /**
-   * Builds the response.
+   * Builds the page title.
    */
-  public function getTitle(Node $node) {
-
-    $title = $this->t('JSON:API Preview for @title', ['@title' => $node->label()]);
-
-    return $title;
+  public function getTitle(Node $node): TranslatableMarkup {
+    return $this->t('JSON:API Preview for @title', ['@title' => $node->label()]);
   }
 
 }
